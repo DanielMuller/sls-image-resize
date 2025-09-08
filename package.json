@@ -1,0 +1,37 @@
+{
+  "name": "image-resize-demo",
+  "version": "0.2.0",
+  "description": "Image resize",
+  "engines": {
+    "node": ">=22.11 <23"
+  },
+  "scripts": {
+    "test": "npm run lint",
+    "lint": "npm run prettier:fix && npm run ts:check && npm run eslint:check",
+    "ts:check": "npx tsc --noEmit",
+    "eslint:fix": "npx eslint src --ext ts,js --fix",
+    "eslint:check": "npx eslint src --ext ts,js",
+    "prettier:fix": "npx prettier --write '**/*.{ts,js,json,yml,yaml,md}'",
+    "deploy": "npm run lint && sls -s production deploy",
+    "dev": "npm run lint && sls deploy"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@aws-sdk/types": "3.862.0",
+    "@serverless/typescript": "4.18.2",
+    "@tsconfig/node22": "22.0.2",
+    "@types/aws-lambda": "8.10.152",
+    "@typescript-eslint/eslint-plugin": "8.42.0",
+    "@typescript-eslint/parser": "8.42.0",
+    "eslint": "9.35.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.6.2",
+    "serverless": "4.18.2",
+    "serverless-deployment-bucket": "1.6.0",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/logger": "2.25.2"
+  }
+}
