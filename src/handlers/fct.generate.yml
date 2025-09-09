@@ -1,0 +1,15 @@
+handler: src/handlers/generate.handler
+name: ${self:service}-generate
+environment:
+  srcBucket: ${self:service}-${self:custom.stage.srcBucket}
+  cacheBucket: ${self:service}-${self:custom.stage.cacheBucket}
+  cacheDomain:
+    Fn::GetAtt:
+      - CloudFrontCache
+      - DomainName
+dependsOn:
+  - CloudFrontCache
+events:
+  - httpApi:
+      path: '/{folder}/{filename}/{version}/{transformations}/{imageName}'
+      method: GET

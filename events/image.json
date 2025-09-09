@@ -1,0 +1,55 @@
+{
+  "version": "2.0",
+  "routeKey": "GET /{folder}/{filename}/{version}/{transformations}/{imageName}",
+  "rawPath": "/places/switzerland-mountains.jpg/1/w_640,h_480,c_crop/mountains.webp",
+  "rawQueryString": "",
+  "headers": {
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "en-US,en;q=0.9,fr;q=0.8,de-CH;q=0.7,de;q=0.6,es;q=0.5",
+    "cache-control": "no-cache",
+    "content-length": "0",
+    "host": "ccu667xjd7.execute-api.eu-central-1.amazonaws.com",
+    "pragma": "no-cache",
+    "priority": "u=0, i",
+    "sec-ch-ua": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Google Chrome\";v=\"140\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-site": "none",
+    "sec-fetch-user": "?1",
+    "upgrade-insecure-requests": "1",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+    "x-amzn-trace-id": "Root=1-68bf6551-4fad2eb5547183b22ea0ac92",
+    "x-forwarded-for": "89.115.23.236",
+    "x-forwarded-port": "443",
+    "x-forwarded-proto": "https"
+  },
+  "requestContext": {
+    "accountId": "140340894033",
+    "apiId": "ccu667xjd7",
+    "domainName": "ccu667xjd7.execute-api.eu-central-1.amazonaws.com",
+    "domainPrefix": "ccu667xjd7",
+    "http": {
+      "method": "GET",
+      "path": "/places/switzerland-mountains.jpg/1/w_640,h_480,c_crop/mountains.webp",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "89.115.23.236",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+    },
+    "requestId": "QmzEziDAFiAEMhA=",
+    "routeKey": "GET /{folder}/{filename}/{version}/{transformations}/{imageName}",
+    "stage": "$default",
+    "time": "08/Sep/2025:23:22:57 +0000",
+    "timeEpoch": 1757373777597
+  },
+  "pathParameters": {
+    "filename": "switzerland-mountains.jpg",
+    "folder": "places",
+    "imageName": "mountains.webp",
+    "transformations": "w_640,h_480,c_crop",
+    "version": "1"
+  },
+  "isBase64Encoded": false
+}

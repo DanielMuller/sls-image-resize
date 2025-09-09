@@ -1,0 +1,14 @@
+Type: AWS::S3::Bucket
+Properties:
+  BucketName: ${self:service}-${self:custom.stage.srcBucket}
+  AccessControl: Private
+  PublicAccessBlockConfiguration:
+    BlockPublicAcls: true
+    BlockPublicPolicy: true
+    IgnorePublicAcls: true
+    RestrictPublicBuckets: true
+Outputs:
+  srcBucketName:
+    Description: 'Source Bucket Name'
+    Value:
+      Ref: S3BucketSource

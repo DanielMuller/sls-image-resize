@@ -1,15 +1,21 @@
 role:
   statements:
-    # - Effect: 'Allow'
-    #   Action:
-    #     - 's3:ListBucket'
-    #   Resource: { 'Fn::Join': ['', ['arn:aws:s3:::', { 'Ref': 'ServerlessDeploymentBucket' }]] }
-    # - Effect: 'Allow'
-    #   Action:
-    #     - 's3:PutObject'
-    #   Resource:
-    #     Fn::Join:
-    #       - ''
-    #       - - 'arn:aws:s3:::'
-    #         - 'Ref': 'ServerlessDeploymentBucket'
-    #         - '/*'
+    - Effect: 'Allow'
+      Action:
+        - 's3:PutObject'
+        - 's3:PutObjectAcl'
+      Resource:
+        Fn::Join:
+          - ''
+          - - 'arn:aws:s3:::'
+            - ${self:service}-${self:custom.stage.cacheBucket}
+            - '/*'
+    - Effect: 'Allow'
+      Action:
+        - 's3:GetObject'
+      Resource:
+        Fn::Join:
+          - ''
+          - - 'arn:aws:s3:::'
+            - ${self:service}-${self:custom.stage.srcBucket}
+            - '/*'

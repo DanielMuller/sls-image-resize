@@ -14,6 +14,8 @@ build:
     sourcemap:
       type: linked
       setNodeOptions: true
+    external:
+      - sharp
 custom:
   stage: ${file(config/stages/${self:provider.stage}.yml)}
   # Add custom variables here. You can re-use variables defined in the stage yml
@@ -40,6 +42,12 @@ provider:
       applicationLogLevel: DEBUG
       systemLogLevel: WARN
 
+  httpApi:
+    name: ${self:service}
+    payload: '2.0'
+    cors: true
+    disableDefaultEndpoint: false
+
   deploymentBucket:
     name: com.serverless.${aws:accountId}.${aws:region}.deploys
     blockPublicAccess: true
@@ -50,7 +58,7 @@ provider:
     POWERTOOLS_SERVICE_NAME: ${self:service}
     POWERTOOLS_LOG_LEVEL: DEBUG
     POWERTOOLS_LOGGER_LOG_EVENT: 'true'
-# functions: ${file(helpers/main.js):getFunctions}
-# resources:
-#   Resources: ${file(helpers/main.js):getResources}
+functions: ${file(helpers/main.js):getFunctions}
+resources:
+  Resources: ${file(helpers/main.js):getResources}
 #  Outputs: ${file(helpers/main.js):getOutputs}
